@@ -1,13 +1,220 @@
-{
-  "command": "python3 - <<'PY'\nfrom pathlib import Path\nraw=Path('/tmp/hello.txt').read_text()\n# GitHub raw content has literal escaped newlines in this file\ns=raw.strip()\nif s.startswith('\"') and s.endswith('\"'): s=s[1:-1]\ns=s.replace(r'\\n','\\n')\ncur=None\nfiles={}\nfor line in s.splitlines():\n    if line.startswith('*** Add File: '):\n        cur=line[len('*** Add File: '):].strip(); files[cur]=''\n    elif line.startswith('*** End Patch'):\n        cur=None\n    elif cur:\n        if line.startswith('+'):\n            files[cur]+=line[1:]+'\\n'\n        elif line.startswith('-'):\n            pass\nfor name,text in files.items():\n    print(name, len(text), text[:80].replace('\\n','\\\\n'))\n    Path('/tmp/'+name.replace('/','_')).write_text(text)\nPY\nfind /tmp -maxdepth 1 -type f -printf '%f %s\\n' | sort",
-  "description": "Decode the patch payload into separate website files"
-}
-Output
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a2c">
+  <meta name="description" content="Meet the forest with a friendly guide. Explore woodland trails, wildlife, and little ways to help nature thrive.">
+  <title>Into the Woods — a forest field guide</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Into the Woods home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>into the <strong>woods</strong></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Welcome</a>
+      <a href="trails.html">Find a trail</a>
+      <a href="wildlife.html">Forest life</a>
+    </nav>
+    <a class="header-cta" href="trails.html">Let’s wander <span aria-hidden="true">↗</span></a>
+  </header>
 
-cats.html 1753 <!doctype html>\n<html lang=\"en\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=
-farm.html 1416 <!doctype html>\n<html lang=\"en\">\n<head>\n <meta charset=\"UTF-8\">\n <meta name=
-styles.css 10173 :root {\n --ink: #26352f;\n --cream: #fffaf0;\n --coral: #ff7657;\n --yellow: #f7c94
-script.js 8238 const cats = [\n { name: \"Milo\", color: \"Golden\", image: \"https://images.uns
-.X99-lock 11
-1797373723257-copilot-tool-output-cb9a7b0170f148dcaad9a2606e4b8d40.txt 25801
-1797373794779-copilot-tool-output-865-
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A little field guide for curious people</p>
+        <h1>Take the path<br>that <em>grows</em> wild.</h1>
+        <p class="hero-intro">The forest is full of small wonders, if you know where to look. Come along and meet the trees, trails, and neighbors who call it home.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="trails.html">Explore the trails <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="wildlife.html">Meet the locals <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note">
+          <div class="avatar avatar-small"><img src="assets/guide.svg" alt=""></div>
+          <p><strong>Your guide is Mara</strong><br><span>Ranger, mushroom spotter, friend of trees</span></p>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustrated green forest at sunrise, with a ranger ready to lead the way">
+        <div class="sun"></div>
+        <div class="art-label"><span>FIELD NOTES · NO. 01</span><strong>Good things grow<br>at their own pace.</strong></div>
+        <div class="tree tree-back tree-one"></div>
+        <div class="tree tree-back tree-two"></div>
+        <div class="tree tree-mid tree-three"></div>
+        <div class="tree tree-mid tree-four"></div>
+        <div class="tree tree-front tree-five"></div>
+        <div class="tree tree-front tree-six"></div>
+        <div class="forest-ground"></div>
+        <div class="guide-card">
+          <div class="avatar"><img src="assets/guide.svg" alt="Mara, your forest guide"></div>
+          <div><span>YOUR GUIDE</span><strong>Mara is ready</strong></div>
+          <span class="guide-spark" aria-hidden="true">✦</span>
+        </div>
+        <span class="art-stamp" aria-hidden="true">BREATHE<br>DEEP</span>
+      </div>
+    </section>
+
+    <section class="welcome-strip">
+      <div><span class="section-kicker">A place to slow down</span><h2>There’s more here than meets the eye.</h2></div>
+      <p>Every fallen log is a tiny neighborhood. Every trail has a story. Pick a path and let’s take a closer look.</p>
+      <a class="round-link" href="trails.html" aria-label="Go to the trails page">↗</a>
+    </section>
+
+    <section class="teaser-grid" aria-label="Explore the forest">
+      <a class="teaser-card trail-teaser" href="trails.html">
+        <span class="teaser-number">01 / GET OUTSIDE</span>
+        <span class="teaser-icon" aria-hidden="true">↟</span>
+        <h3>Find your kind of trail</h3>
+        <p>A gentle loop, a creekside wander, or a longer climb. There’s a way in for everyone.</p>
+        <span class="card-link">Choose a trail <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="teaser-card life-teaser" href="wildlife.html">
+        <span class="teaser-number">02 / LOOK CLOSER</span>
+        <span class="teaser-icon" aria-hidden="true">✳</span>
+        <h3>Say hello to forest life</h3>
+        <p>Discover the busy, brilliant lives happening under leaves and above your head.</p>
+        <span class="card-link">Meet the neighbors <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>into the <strong>woods</strong></span></a><p>Leave only footprints. Take only good memories.</p><span>Made for curious wanderers · 2025</span></footer>
+</body>
+</html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a2c">
+  <meta name="description" content="Pick a forest walk that fits your day, from a short leafy loop to a longer creekside wander.">
+  <title>Find a trail — Into the Woods</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Into the Woods home"><span class="brand-mark" aria-hidden="true">✳</span><span>into the <strong>woods</strong></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Welcome</a><a href="trails.html" aria-current="page">Find a trail</a><a href="wildlife.html">Forest life</a>
+    </nav>
+    <a class="header-cta" href="#trail-list">Pick a path <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="page-hero trail-page-hero">
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Chapter one · outside is calling</p>
+        <h1>Find a path.<br><em>Find your pace.</em></h1>
+        <p>Not every adventure needs a summit. Choose the kind of day you’re having and Mara will point you in the right direction.</p>
+      </div>
+      <aside class="guide-note">
+        <div class="avatar"><img src="assets/guide.svg" alt="Mara, your forest guide"></div>
+        <div><span class="guide-overline">MARA SAYS</span><p class="guide-quote" data-guide-quote>“The best trail is the one you have time to enjoy.”</p><button class="guide-next" type="button" data-guide-next>Another trail tip <span aria-hidden="true">↗</span></button></div>
+      </aside>
+    </section>
+
+    <section class="trail-section" id="trail-list">
+      <div class="section-heading">
+        <div><span class="section-kicker">Three ways to wander</span><h2>Pick your path</h2></div>
+        <div class="filter-group" role="group" aria-label="Filter trails by length">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All trails</button>
+          <button class="filter-button" type="button" data-filter="easy" aria-pressed="false">Easy</button>
+          <button class="filter-button" type="button" data-filter="long" aria-pressed="false">Longer</button>
+        </div>
+      </div>
+      <div class="trail-grid">
+        <article class="trail-card" data-trail-type="easy">
+          <div class="trail-visual trail-visual-moss"><span class="trail-symbol" aria-hidden="true">◌</span><span class="trail-tag">EASY DOES IT</span><span class="trail-distance">1.2 <small>mi</small></span></div>
+          <div class="trail-info"><div class="trail-meta"><span>30–40 MIN</span><span>LOOP</span></div><h3>The Fern Loop</h3><p>A soft, shady wander through tall ferns and cedar trees. Perfect for first-time forest feet.</p><details><summary>What to look for</summary><p>Look for tiny fiddleheads in spring and listen for the soft tapping of a downy woodpecker.</p></details></div>
+        </article>
+        <article class="trail-card" data-trail-type="easy">
+          <div class="trail-visual trail-visual-creek"><span class="trail-symbol" aria-hidden="true">〰</span><span class="trail-tag">FOLLOW THE WATER</span><span class="trail-distance">2.4 <small>mi</small></span></div>
+          <div class="trail-info"><div class="trail-meta"><span>1–1.5 HRS</span><span>OUT & BACK</span></div><h3>Whispering Creek</h3><p>Follow the little creek beneath a canopy of alder. There are plenty of spots to stop and listen.</p><details><summary>What to look for</summary><p>Watch the water edges for dragonflies and small, smooth stones polished by the current.</p></details></div>
+        </article>
+        <article class="trail-card" data-trail-type="long">
+          <div class="trail-visual trail-visual-ridge"><span class="trail-symbol" aria-hidden="true">⌁</span><span class="trail-tag">TAKE THE HIGH ROAD</span><span class="trail-distance">4.8 <small>mi</small></span></div>
+          <div class="trail-info"><div class="trail-meta"><span>2.5–3 HRS</span><span>LOOP</span></div><h3>Old Growth Ridge</h3><p>A longer climb to a big-sky viewpoint, winding past ancient trees and a sunlit meadow.</p><details><summary>What to look for</summary><p>Pause at the overlook: on a clear day you can spot the river threading through the valley.</p></details></div>
+        </article>
+      </div>
+      <p class="trail-footnote"><span aria-hidden="true">☼</span> Trail times are a guide, not a race. Bring water, take breaks, and turn around whenever you like.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>into the <strong>woods</strong></span></a><p>Leave only footprints. Take only good memories.</p><span>Made for curious wanderers · 2025</span></footer>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a2c">
+  <meta name="description" content="Meet the trees, birds, and quiet helpers that make a forest a living community.">
+  <title>Forest life — Into the Woods</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Into the Woods home"><span class="brand-mark" aria-hidden="true">✳</span><span>into the <strong>woods</strong></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Welcome</a><a href="trails.html">Find a trail</a><a href="wildlife.html" aria-current="page">Forest life</a>
+    </nav>
+    <a class="header-cta" href="#forest-neighbors">Look closer <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="page-hero life-page-hero">
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Chapter two · the neighborhood</p>
+        <h1>A whole world<br><em>under one roof.</em></h1>
+        <p>That leafy canopy is home to a bustling community. Meet a few of the neighbors who keep this place alive.</p>
+      </div>
+      <aside class="guide-note">
+        <div class="avatar"><img src="assets/guide.svg" alt="Mara, your forest guide"></div>
+        <div><span class="guide-overline">MARA SAYS</span><p class="guide-quote" data-guide-quote>“The forest isn’t a collection of trees. It’s a community.”</p><button class="guide-next" type="button" data-guide-next>Another forest fact <span aria-hidden="true">↗</span></button></div>
+      </aside>
+    </section>
+
+    <section class="neighbors-section" id="forest-neighbors">
+      <div class="section-heading">
+        <div><span class="section-kicker">Small lives, big jobs</span><h2>Meet the neighbors</h2></div>
+        <p class="heading-aside">Tap a card to learn a little more.</p>
+      </div>
+      <div class="neighbor-grid">
+        <details class="neighbor-card neighbor-tree">
+          <summary><span class="neighbor-illustration" aria-hidden="true">♧</span><span class="neighbor-type">THE QUIET GIANTS</span><strong>Old trees</strong><span class="neighbor-prompt">Open field note <b aria-hidden="true">+</b></span></summary>
+          <div class="neighbor-detail"><p>Old trees store carbon, shade the soil, and offer shelter to generations of birds, insects, and mammals.</p><span>FIELD NOTE · TREE RINGS tell a story of changing seasons.</span></div>
+        </details>
+        <details class="neighbor-card neighbor-bird">
+          <summary><span class="neighbor-illustration" aria-hidden="true">♬</span><span class="neighbor-type">THE EARLY RISERS</span><strong>Forest birds</strong><span class="neighbor-prompt">Open field note <b aria-hidden="true">+</b></span></summary>
+          <div class="neighbor-detail"><p>Birds spread seeds, pollinate flowers, and help keep insect populations in balance. Their songs are a forest weather report.</p><span>FIELD NOTE · PAUSE and count how many different calls you hear.</span></div>
+        </details>
+        <details class="neighbor-card neighbor-fungi">
+          <summary><span class="neighbor-illustration" aria-hidden="true">✿</span><span class="neighbor-type">THE HIDDEN HELPERS</span><strong>Fungi & moss</strong><span class="neighbor-prompt">Open field note <b aria-hidden="true">+</b></span></summary>
+          <div class="neighbor-detail"><p>Fungi help break down fallen leaves and wood, returning nutrients to the soil. Mosses hold moisture like a tiny green sponge.</p><span>FIELD NOTE · LOOK, ADMIRE, but leave wild fungi undisturbed.</span></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="quiz-panel" aria-labelledby="quiz-title">
+      <div><span class="section-kicker">A quick forest check-in</span><h2 id="quiz-title">Who keeps the forest floor tidy?</h2><p>Choose an answer, and Mara will reveal the secret cleanup crew.</p></div>
+      <div class="quiz-options" role="group" aria-label="Choose who helps clean the forest floor">
+        <button type="button" class="quiz-option" data-answer="bird">The birds</button>
+        <button type="button" class="quiz-option" data-answer="fungi">Fungi and tiny decomposers</button>
+        <button type="button" class="quiz-option" data-answer="wind">Just the wind</button>
+      </div>
+      <p class="quiz-feedback" aria-live="polite">Pick one to see what Mara says.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>into the <strong>woods</strong></span></a><p>Leave only footprints. Take only good memories.</p><span>Made for curious wanderers · 2025</span></footer>
+</body>
+</html>
